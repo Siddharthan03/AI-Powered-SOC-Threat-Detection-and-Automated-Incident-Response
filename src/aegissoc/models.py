@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Any
 
@@ -18,10 +18,11 @@ class Alert(BaseModel):
     """A normalised alert. `raw` comes from monitored systems, so it is untrusted."""
 
     id: str
-    timestamp: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    timestamp: datetime = Field(default_factory=lambda: datetime.now(UTC))
     source: str = "wazuh"
     rule_id: str
     rule_name: str
+    level: int = 0
     attack_techniques: list[str] = Field(default_factory=list)
     host: str | None = None
     user: str | None = None
